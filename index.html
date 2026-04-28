@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienvenido a Medellín</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://visitmedellin.co">
+<link rel="preconnect" href="https://queresto.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--c1:#0A1628;
+--c2:#112240;
+--accent:#64FFDA;
+--text:#CCD6F6;
+--muted:#8892B0;
+--surface:#172A45;
+--border:rgba(100,255,218,.15);
+}
+
+body{
+background:var(--c1);
+font-family:'DM Sans',sans-serif;
+color:var(--text);
+overflow:hidden;
+height:100vh;
+}
+
+#app{
+height:100vh;
+position:relative;
+}
+
+#screen-home{
+display:flex;
+flex-direction:column;
+height:100%;
+overflow-y:auto;
+background:var(--c1);
+}
+
+.home-header{
+padding:2.5rem 1.5rem 1rem;
+text-align:center;
+}
+
+.home-logo-container{
+margin-bottom:1rem;
+display:flex;
+justify-content:center;
+}
+
+.home-logo-img{
+width:70px;
+height:auto;
+}
+
+.home-title{
+font-family:'Sora',sans-serif;
+font-size:24px;
+font-weight:700;
+color:#E6F1FF;
+}
+
+.home-subtitle{
+font-size:14px;
+color:var(--muted);
+margin-top:4px;
+}
+
+.menu-label{
+font-size:11px;
+font-weight:600;
+color:var(--accent);
+letter-spacing:1.5px;
+text-transform:uppercase;
+padding:1.5rem 1.5rem .75rem;
+}
+
+.nav-list{
+padding:0 1.5rem;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.nav-item{
+display:flex;
+align-items:center;
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:16px;
+padding:14px;
+cursor:pointer;
+gap:14px;
+}
+
+.nav-icon{
+width:40px;
+height:40px;
+border-radius:10px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(100,255,218,.1);
+font-size:18px;
+}
+
+.nav-text{
+flex:1;
+}
+
+.nav-name{
+font-family:'Sora',sans-serif;
+font-size:14px;
+font-weight:600;
+}
+
+.grid-container{
+display:flex;
+padding:0 1.5rem 2rem;
+}
+
+.grid-card{
+background:var(--surface);
+border:1px solid var(--border);
+border-radius:20px;
+padding:12px;
+text-align:center;
+width:165px;
+}
+
+.qr-box{
+width:100%;
+aspect-ratio:1/1;
+background:#fff;
+border-radius:10px;
+margin-bottom:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:6px;
+}
+
+.qr-box img{
+width:100%;
+height:100%;
+}
+
+.grid-name{
+font-size:11px;
+font-weight:600;
+color:var(--muted);
+}
+
+#screen-viewer{
+position:absolute;
+inset:0;
+display:none;
+flex-direction:column;
+background:var(--c1);
+z-index:20;
+}
+
+.viewer-bar{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 16px;
+background:var(--c2);
+}
+
+.btn-back{
+padding:8px 14px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+background:rgba(100,255,218,.1);
+color:var(--accent);
+font-weight:600;
+}
+
+.iframe-wrap{
+flex:1;
+position:relative;
+background:#fff;
+}
+
+iframe{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+border:none;
+display:none;
+}
+
+iframe.active{
+display:block;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:var(--c1);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:30;
+}
+
+.spinner{
+width:42px;
+height:42px;
+border:4px solid rgba(100,255,218,.12);
+border-top-color:var(--accent);
+border-radius:50%;
+animation:spin .8s linear infinite;
+margin:auto;
+}
+
+@keyframes spin{
+to{
+transform:rotate(360deg);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+<div id="screen-home">
+
+<div class="home-header">
+<div class="home-logo-container">
+<img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/4cf437c4aa85e2fa7554f711654c9a1f4413735e.jpg" class="home-logo-img">
+</div>
+<h1 class="home-title">Bienvenido a Medellín</h1>
+<p class="home-subtitle">Guía de Turismo y Servicios</p>
+</div>
+
+<p class="menu-label">Sitios Principales</p>
+
+<div class="nav-list">
+
+<div class="nav-item" onclick="showSite('visit')">
+<div class="nav-icon">🏙️</div>
+<div class="nav-text"><div class="nav-name">Visit Medellín</div></div>
+</div>
+
+<div class="nav-item" onclick="showSite('gourmet')">
+<div class="nav-icon">🍽️</div>
+<div class="nav-text"><div class="nav-name">Medellín Gourmet</div></div>
+</div>
+
+</div>
+
+<p class="menu-label">Otras Opciones QR</p>
+
+<div style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 1.5rem 2rem;">
+  <div class="grid-card">
+    <div class="qr-box">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.medellin.travel/">
+    </div>
+    <div class="grid-name">Medellín Travel</div>
+  </div>
+  <img src="data:image/png;base64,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" style="height:72px;width:auto;object-fit:contain;background:white;border-radius:10px;padding:8px 14px;opacity:0.9;">
+</div>
+
+</div>
+
+<div id="screen-viewer">
+
+<div class="viewer-bar">
+<button class="btn-back" onclick="hideViewer()">Inicio</button>
+<div id="v-title"></div>
+</div>
+
+<div class="iframe-wrap">
+
+<!-- NUEVO LOADER -->
+<div id="loader" class="overlay" style="display:none;">
+<div style="text-align:center">
+<div class="spinner"></div>
+
+<div style="
+margin-top:14px;
+font-size:14px;
+color:#64FFDA;
+font-weight:600;
+letter-spacing:.5px;
+">
+Cargando...
+</div>
+
+</div>
+</div>
+
+<iframe id="iframe-visit"></iframe>
+<iframe id="iframe-gourmet"></iframe>
+
+</div>
+</div>
+
+</div>
+
+<script>
+const sites = {
+visit:{
+title:"Visit Medellín",
+url:"https://visitmedellin.co/"
+},
+gourmet:{
+title:"Medellín Gourmet",
+url:"https://queresto.com/IKMEDELLIN"
+}
+};
+
+let loaded = {
+visit:false,
+gourmet:false
+};
+
+// Preload iframes in the background as soon as the page loads
+window.addEventListener('DOMContentLoaded', () => {
+  Object.keys(sites).forEach(key => {
+    const frame = document.getElementById("iframe-" + key);
+    frame.style.opacity = "0";
+    frame.src = sites[key].url;
+    frame.onload = () => {
+      loaded[key] = true;
+      frame.style.opacity = "1";
+    };
+    // Fallback in case onload never fires (cross-origin block)
+    setTimeout(() => { loaded[key] = true; }, 6000);
+  });
+});
+
+function showSite(key){
+
+const viewer = document.getElementById("screen-viewer");
+const loader = document.getElementById("loader");
+const title = document.getElementById("v-title");
+const frame = document.getElementById("iframe-"+key);
+
+viewer.style.display="flex";
+title.textContent=sites[key].title;
+
+document.querySelectorAll("iframe").forEach(f=>{
+f.classList.remove("active");
+});
+
+frame.classList.add("active");
+
+if(loaded[key]){
+// Already loaded — show instantly
+loader.style.display="none";
+frame.style.opacity="1";
+return;
+}
+
+// Still loading — show spinner briefly
+loader.style.display="flex";
+frame.style.transition="opacity .3s ease";
+
+// Poll until loaded or timeout
+const check = setInterval(() => {
+  if(loaded[key]){
+    clearInterval(check);
+    loader.style.display="none";
+    frame.style.opacity="1";
+  }
+}, 200);
+
+// Hard timeout 4s
+setTimeout(() => {
+  clearInterval(check);
+  loader.style.display="none";
+  frame.style.opacity="1";
+}, 4000);
+}
+
+function hideViewer(){
+document.getElementById("screen-viewer").style.display="none";
+}
+</script>
+
+</body>
+</html>
