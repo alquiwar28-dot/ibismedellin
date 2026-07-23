@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://visitmedellin.co">
 <link rel="preconnect" href="https://queresto.com">
+<link rel="preconnect" href="https://patryally.com">
 
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 
@@ -266,6 +267,11 @@ transform:rotate(360deg);
 <div class="nav-text"><div class="nav-name">Medellín Gourmet</div></div>
 </div>
 
+<div class="nav-item" onclick="showSite('patryally')">
+<div class="nav-icon">💎</div>
+<div class="nav-text"><div class="nav-name">Patry Ally</div></div>
+</div>
+
 </div>
 
 <p class="menu-label">Otras Opciones QR</p>
@@ -311,6 +317,7 @@ Cargando...
 
 <iframe id="iframe-visit"></iframe>
 <iframe id="iframe-gourmet"></iframe>
+<iframe id="iframe-patryally"></iframe>
 
 </div>
 </div>
@@ -326,12 +333,17 @@ url:"https://visitmedellin.co/"
 gourmet:{
 title:"Medellín Gourmet",
 url:"https://queresto.com/IKMEDELLIN"
+},
+patryally:{
+title:"Patry Ally",
+url:"https://patryally.com/"
 }
 };
 
 let loaded = {
 visit:false,
-gourmet:false
+gourmet:false,
+patryally:false
 };
 
 // Preload iframes in the background as soon as the page loads
